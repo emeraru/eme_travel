@@ -24,7 +24,7 @@ function createElement(tag, className, text)
 // 🌿 旅行先情報の表示 🌿
 // ========================================
 
-function displayDestination(destination)
+export function displayDestination(destination)
 {
     const container = document.querySelector('#destination_info');
 
@@ -98,7 +98,8 @@ function getWeatherDescription(code)
 }
 
 
-function displayWeather(weather)
+// 天気情報を表示する
+export function displayWeather(weather)
 {
     const container = document.querySelector('#weather_info');
 
@@ -151,7 +152,7 @@ function displayWeather(weather)
 // 🌿 為替情報の表示 🌿
 // ========================================
 
-function displayExchangeRate(exchange)
+export function displayExchangeRate(exchange)
 {
     const container = document.querySelector('#exchange_info');
 
@@ -179,7 +180,7 @@ function displayExchangeRate(exchange)
 // 🌿 観光スポットの表示 🌿
 // ========================================
 
-function displayAttractions(attractions)
+export function displayAttractions(attractions)
 {
     const container = document.querySelector('#attractions_list');
 
@@ -188,7 +189,11 @@ function displayAttractions(attractions)
     if(attractions.length === 0)
     {
         container.append(
-            createElement('p', 'empty-message', '観光スポットが見つからなかったよ。')
+            createElement(
+                'p',
+                'empty-message',
+                '観光スポットが見つからなかったよ。'
+            )
         );
 
         return;
@@ -233,7 +238,7 @@ function displayAttractions(attractions)
 // 🌿 エラー表示 🌿
 // ========================================
 
-function displayError(containerId, message)
+export function displayError(containerId, message)
 {
     const container = document.querySelector(`#${containerId}`);
 
@@ -242,15 +247,21 @@ function displayError(containerId, message)
         return;
     }
 
-    const title = container.querySelector('h2');
+    // 既存の見出しを取得する
+    const titleText = container.querySelector('h2')?.textContent;
 
+    // コンテナ内を初期化する
     container.replaceChildren();
 
-    if(title)
+    // 見出しを再作成する
+    if(titleText)
     {
+        const title = createElement('h2', '', titleText);
+
         container.append(title);
     }
 
+    // エラーメッセージを作成する
     const error = createElement(
         'p',
         'empty-message',

@@ -37,7 +37,7 @@ async function fetchJson(url, signal)
 // ========================================
 
 // 旅行先の名前から位置情報を取得する
-async function getDestination(keyword, signal)
+export async function getDestination(keyword, signal)
 {
     const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
 
@@ -75,7 +75,7 @@ async function getDestination(keyword, signal)
 // ========================================
 
 // 緯度・経度から現在の天気を取得する
-async function getWeather(destination, signal)
+export async function getWeather(destination, signal)
 {
     const url = new URL('https://api.open-meteo.com/v1/forecast');
 
@@ -96,50 +96,8 @@ async function getWeather(destination, signal)
 // 🌿 為替情報の取得 🌿
 // ========================================
 
-// 国コードから通貨コードを判定する
-function getCurrencyCode(countryCode)
-{
-    const currencies = {
-        JP: 'JPY',
-        US: 'USD',
-        GB: 'GBP',
-        FR: 'EUR',
-        DE: 'EUR',
-        IT: 'EUR',
-        ES: 'EUR',
-        NL: 'EUR',
-        PT: 'EUR',
-        GR: 'EUR',
-        AT: 'EUR',
-        BE: 'EUR',
-        CH: 'CHF',
-        CA: 'CAD',
-        AU: 'AUD',
-        NZ: 'NZD',
-        KR: 'KRW',
-        CN: 'CNY',
-        TW: 'TWD',
-        TH: 'THB',
-        SG: 'SGD',
-        MY: 'MYR',
-        ID: 'IDR',
-        PH: 'PHP',
-        IN: 'INR',
-        TR: 'TRY',
-        AE: 'AED',
-        HK: 'HKD',
-        VN: 'VND',
-        MX: 'MXN',
-        BR: 'BRL',
-        ZA: 'ZAR'
-    };
-
-    return currencies[countryCode] || null;
-}
-
-
 // 日本円から旅行先通貨への為替レートを取得する
-async function getExchangeRate(currencyCode, signal)
+export async function getExchangeRate(currencyCode, signal)
 {
     // 日本円の場合は換算する必要がない
     if(currencyCode === 'JPY')
@@ -170,7 +128,7 @@ async function getExchangeRate(currencyCode, signal)
 // ========================================
 
 // 緯度・経度から観光スポットを取得する
-async function getAttractions(destination, signal)
+export async function getAttractions(destination, signal)
 {
     if(!OPENTRIPMAP_API_KEY)
     {
