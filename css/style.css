@@ -1,0 +1,621 @@
+
+@charset "utf-8";
+
+/* ========================================
+    🌿 全体の基本設定 🌿
+======================================== */
+
+*
+{
+    box-sizing: border-box;
+}
+
+body
+{
+    margin: 0;
+    padding: 0;
+    background-color: #f5f7fa;
+    color: hsla(200, 50%, 50%,1);
+    font-size: 16px;
+    font-family: Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+img
+{
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input
+{
+    font-family: inherit;
+}
+
+button
+{
+    transition: background-color 0.2s, opacity 0.2s;
+}
+
+
+/* ========================================
+    🌿 ヘッダー 🌿
+======================================== */
+
+header
+{
+    width: 100%;
+    padding: 30px 20px;
+    background-color: hsla(200, 60%, 40%, 1);
+    color: #fff;
+    text-align: center;
+}
+
+header h1
+{
+    margin: 0 0 8px;
+    font-size: 32px;
+}
+
+header p
+{
+    margin: 0;
+    font-size: 15px;
+}
+
+
+/* ========================================
+    🌿 メイン 🌿
+======================================== */
+
+main
+{
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+
+/* ========================================
+    🌿 各セクション 🌿
+======================================== */
+
+section
+{
+    margin-bottom: 40px;
+}
+
+section h2
+{
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #4a90a4;
+    font-size: 24px;
+}
+
+.result-section,
+.information-card,
+.info-card
+{
+    min-width: 0;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+
+/* ========================================
+    🌿 検索フォーム 🌿
+======================================== */
+
+.search-section
+{
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.search-section h2
+{
+    margin-bottom: 20px;
+}
+
+#search_form
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#destination_input
+{
+    flex: 1;
+    min-width: 0;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+#destination_input:focus
+{
+    outline: 2px solid #4a90a4;
+    outline-offset: 2px;
+}
+
+#search_form button
+{
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: hsla(200, 50%, 50%, 1);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#search_form button:hover
+{
+    background-color: #367486;
+}
+
+#search_form button:disabled
+{
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+    🌿 検索ステータス 🌿
+======================================== */
+
+#search_status
+{
+    margin: 15px 0 0;
+    color: #777;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+    🌿 旅行先情報 🌿
+======================================== */
+
+#destination_info
+{
+    min-width: 0;
+}
+
+.destination-card
+{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.destination-card img
+{
+    width: 45%;
+    max-width: 440px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.destination-content
+{
+    flex: 1;
+    min-width: 0;
+}
+
+.destination-content h3
+{
+    margin: 0 0 12px;
+    font-size: 26px;
+}
+
+.destination-content p
+{
+    margin: 0 0 10px;
+}
+
+
+/* ========================================
+    🌿 旅行先の詳細情報 🌿
+======================================== */
+
+.destination-details
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.detail-item
+{
+    min-width: 0;
+    padding: 14px;
+    background-color: #f5f7fa;
+    border-radius: 7px;
+}
+
+.detail-item strong
+{
+    display: block;
+    margin-bottom: 5px;
+    color: #367486;
+    font-size: 13px;
+}
+
+.detail-item span
+{
+    display: block;
+    color: #555;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+    🌿 天気・為替情報 🌿
+======================================== */
+
+.information-grid
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.information-grid .info-card
+{
+    margin-bottom: 0;
+}
+
+.info-card
+{
+    min-width: 0;
+}
+
+.info-card h2
+{
+    font-size: 22px;
+}
+
+.info-card p
+{
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+    🌿 天気情報 🌿
+======================================== */
+
+.weather-temperature
+{
+    margin: 15px 0;
+    color: #4a90a4;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.weather-description
+{
+    margin: 10px 0;
+    color: #367486;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.weather-detail
+{
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* ========================================
+    🌿 為替情報 🌿
+======================================== */
+
+.exchange-rate
+{
+    margin: 20px 0;
+    color: #4a90a4;
+    font-size: 25px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.exchange-date
+{
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* ========================================
+    🌿 観光スポット一覧 🌿
+======================================== */
+
+#attractions_list
+{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.attractions-grid
+{
+    min-width: 0;
+}
+
+.attraction-card
+{
+    min-width: 0;
+    overflow: hidden;
+    padding: 18px;
+    background-color: #f5f7fa;
+    border: 1px solid #e5ebef;
+    border-radius: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.attraction-card:hover
+{
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.attraction-card img
+{
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.attraction-card h3
+{
+    margin: 0 0 10px;
+    color: #367486;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.attraction-card p
+{
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.attraction-card a
+{
+    display: inline-block;
+    margin-top: 12px;
+    color: #367486;
+    font-size: 14px;
+    text-decoration: underline;
+}
+
+.attraction-card a:hover
+{
+    color: #20576a;
+}
+
+
+/* ========================================
+    🌿 メッセージ・エラー表示 🌿
+======================================== */
+
+.empty-message
+{
+    margin: 10px 0;
+    padding: 12px;
+    color: #888;
+    background-color: #f5f7fa;
+    border-radius: 6px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+    🌿 フォーカス表示 🌿
+======================================== */
+
+button:focus-visible,
+a:focus-visible
+{
+    outline: 2px solid #367486;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+    🌿 フッター 🌿
+======================================== */
+
+footer
+{
+    padding: 24px 20px;
+    margin-top: 5rem;
+    color: hsla(200, 50%, 50%, 1);
+    font-weight: bold;
+    text-align: center;
+}
+
+footer p
+{
+    margin: 0;
+}
+
+
+/* ========================================
+    🌿 タブレット対応 🌿
+======================================== */
+
+@media screen and (max-width: 900px)
+{
+    main
+    {
+        width: 92%;
+    }
+
+    .destination-card
+    {
+        gap: 20px;
+    }
+
+    .destination-card img
+    {
+        width: 42%;
+    }
+
+    #attractions_list
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* ========================================
+    🌿 スマホ対応 🌿
+======================================== */
+
+@media screen and (max-width: 600px)
+{
+    /* メイン */
+    main
+    {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    /* ヘッダー */
+    header
+    {
+        padding: 24px 15px;
+    }
+
+    header h1
+    {
+        font-size: 26px;
+    }
+
+    /* セクション */
+    section
+    {
+        margin-bottom: 30px;
+    }
+
+    section h2
+    {
+        font-size: 21px;
+    }
+
+    .result-section,
+    .info-card,
+    .search-section
+    {
+        padding: 18px;
+    }
+
+    /* 検索フォーム */
+    #search_form
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    #destination_input
+    {
+        width: 100%;
+    }
+
+    #search_form button
+    {
+        width: 100%;
+    }
+
+    /* 旅行先情報 */
+    .destination-card
+    {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .destination-card img
+    {
+        width: 100%;
+        max-width: none;
+    }
+
+    .destination-content h3
+    {
+        font-size: 23px;
+    }
+
+    /* 旅行先の詳細情報 */
+    .destination-details
+    {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .detail-item
+    {
+        padding: 12px;
+    }
+
+    /* 天気・為替情報 */
+    .information-grid
+    {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .weather-temperature
+    {
+        font-size: 30px;
+    }
+
+    .exchange-rate
+    {
+        font-size: 22px;
+    }
+
+    /* 観光スポット一覧 */
+    #attractions_list
+    {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .attraction-card
+    {
+        padding: 15px;
+    }
+
+    /* フッター */
+    footer
+    {
+        padding: 20px 15px;
+    }
+}
