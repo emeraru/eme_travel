@@ -10,12 +10,15 @@
     <link rel = 'apple-touch-icon-precomposed' href = '/eme_img/char3/oinarisan1.png'>
     <script type = 'module' src = 'js/app.js'></script>
 </head>
+
 <body>
     <header class = 'header'>
         <h1>旅行情報検索アプリ</h1>
         <p>旅行先の情報をまとめて検索しよう</p>
     </header>
+
     <main class = 'container'>
+
         <!-- ========== 🌿 検索フォーム 🌿 ========== -->
         <section class = 'search-section'>
             <h2>旅行先を検索</h2>
@@ -30,11 +33,13 @@
             </form>
             <p id = 'search_status' aria-live = 'polite'>旅行先を入力してね。</p>
         </section>
+
         <!-- ========== 🌿 旅行先情報 🌿 ========== -->
         <section class = 'result-section' id = 'destination_info'>
             <h2>旅行先情報</h2>
             <p class = 'empty-message'>旅行先を検索すると情報が表示されるよ。</p>
         </section>
+
         <!-- ========== 🌿 天気・為替情報 🌿 ========== -->
         <section class = 'information-grid'>
             <div class = 'info-card' id = 'weather_info'>
@@ -46,6 +51,7 @@
                 <p class = 'empty-message'>為替情報はまだありません。</p>
             </div>
         </section>
+
         <!-- ========== 🌿 観光スポット 🌿 ========== -->
         <section class = 'result-section'>
             <h2>おすすめ観光スポット</h2>
@@ -53,9 +59,12 @@
                 <p class = 'empty-message'>観光スポットはまだありません。</p>
             </div>
         </section>
+        
     </main>
+
     <footer class = 'footer'>
         <p>&copy; 2026 旅行情報検索アプリ</p>
     </footer>
+
 </body>
 </html>
