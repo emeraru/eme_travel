@@ -38,6 +38,19 @@ let currentController = null;
 
 
 // ========================================
+// 🌿 検索状態の確認 🌿
+// ========================================
+
+// 現在の検索処理か確認する
+function isCurrentSearch(signal)
+{
+    return currentController &&
+           currentController.signal === signal &&
+           !signal.aborted;
+}
+
+
+// ========================================
 // 🌿 検索処理 🌿
 // ========================================
 
@@ -73,6 +86,12 @@ async function searchTravel(keyword)
 
         const destination = await getDestination(keyword, signal);
 
+        // 古い検索処理なら終了する
+        if(!isCurrentSearch(signal))
+        {
+            return;
+        }
+
         // 旅行先情報を表示する
         displayDestination(destination);
 
@@ -94,6 +113,12 @@ async function searchTravel(keyword)
             getAttractions(destination, signal)
         ]);
 
+        // 古い検索処理なら終了する
+        if(!isCurrentSearch(signal))
+        {
+            return;
+        }
+
         // ========================================
         // 🌿 天気情報の表示 🌿
         // ========================================
@@ -102,7 +127,7 @@ async function searchTravel(keyword)
         {
             displayWeather(results[0].value);
         }
-        else if(results[0].reason.name !== 'AbortError')
+        else if(results[0].reason?.name !== 'AbortError')
         {
             displayError('weather_info', '天気情報を取得できなかったよ。');
         }
@@ -115,7 +140,7 @@ async function searchTravel(keyword)
         {
             displayExchangeRate(results[1].value);
         }
-        else if(results[1].reason.name !== 'AbortError')
+        else if(results[1].reason?.name !== 'AbortError')
         {
             displayError('exchange_info', '為替情報を取得できなかったよ。');
         }
@@ -128,7 +153,7 @@ async function searchTravel(keyword)
         {
             displayAttractions(results[2].value);
         }
-        else if(results[2].reason.name !== 'AbortError')
+        else if(results[2].reason?.name !== 'AbortError')
         {
             const container = document.querySelector('#attractions_list');
 
@@ -164,7 +189,7 @@ async function searchTravel(keyword)
     finally
     {
         // 現在の検索処理だけボタンを有効にする
-        if(currentController && currentController.signal === signal)
+        if(isCurrentSearch(signal))
         {
             searchButton.disabled = false;
             currentController = null;
