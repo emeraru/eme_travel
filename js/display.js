@@ -1,7 +1,7 @@
 
-// ========================================
-// 🌿 画面表示処理 🌿
-// ========================================
+ // ========================================
+ // 🌿 画面表示処理 🌿
+ // ========================================
 
 
 // ========================================
@@ -152,7 +152,8 @@ export function displayWeather(weather)
 // 🌿 為替情報の表示 🌿
 // ========================================
 
-export function displayExchangeRate(exchange)
+// 為替情報を表示する
+export function displayExchangeRate(exchange, currencyCode)
 {
     const container = document.querySelector('#exchange_info');
 
@@ -160,19 +161,48 @@ export function displayExchangeRate(exchange)
 
     const title = createElement('h2', '', '為替情報');
 
+    // 為替レートを取得する
+    const rateValue = exchange.rates?.[currencyCode];
+
+    // 為替レートの数値を確認する
+    if (
+        typeof rateValue !== 'number' ||
+        !Number.isFinite(rateValue)
+    )
+    {
+        const error = createElement(
+            'p',
+            'empty-message',
+            '為替情報を取得できませんでした。'
+        );
+
+        container.append(title, error);
+
+        return;
+    }
+
+    // 為替レートを表示する
     const rate = createElement(
         'p',
         'exchange-rate',
-        `1 JPY = ${Number(exchange.rate).toFixed(4)} ${exchange.quote}`
+        `1 JPY = ${rateValue.toFixed(4)} ${currencyCode}`
     );
 
-    const date = createElement(
-        'p',
-        'exchange-date',
-        `基準日：${exchange.date}`
-    );
+    // 基準日がある場合のみ表示する
+    if(exchange.date)
+    {
+        const date = createElement(
+            'p',
+            'exchange-date',
+            `基準日：${exchange.date}`
+        );
 
-    container.append(title, rate, date);
+        container.append(title, rate, date);
+    }
+    else
+    {
+        container.append(title, rate);
+    }
 }
 
 
