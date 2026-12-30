@@ -3,44 +3,43 @@
 // 🌿 API通信処理 🌿
 // ========================================
 
-// OpenTripMap APIキー
-// APIキーを取得したらここに入力する
-const OPENTRIPMAP_API_KEY = '';
-
 
 // ========================================
 // 🌿 API共通通信処理 🌿
 // ========================================
 
 // APIにリクエストを送信してJSONを取得する
-async function fetchJson(url, signal)
+async function fetchJson(url, options = {})
 {
-    const response = await fetch(url, {
-        signal: signal
-    });
+    // fetchでAPIにアクセスする
+    const response = await fetch(url, options);
 
-    // HTTPエラーを確認する
-    if(!response.ok)
+    // HTTPエラーの確認
+    if (!response.ok)
     {
-        throw new Error(`通信エラー：${response.status}`);
+        throw new Error(
+            `API通信エラー: ${response.status}`
+        );
     }
 
-    // JSONデータに変換する
-    const data = await response.json();
-
-    return data;
+    // JSONを取得する
+    return await response.json();
 }
 
 
 // ========================================
-// 🌿 旅行先情報の取得 🌿
+// 🌿 目的地情報取得 🌿
 // ========================================
 
-// 旅行先の名前から位置情報を取得する
+// 目的地の緯度・経度などを取得する
 export async function getDestination(keyword, signal)
 {
-    const url = new URL('https://geocoding-api.open-meteo.com/v1/search');
+    // Open-Meteo Geocoding API
+    const url = new URL(
+        'https://geocoding-api.open-meteo.com/v1/search'
+    );
 
+    // リクエストパラメータ
     url.search = new URLSearchParams({
         name: keyword,
         count: 1,
@@ -48,111 +47,122 @@ export async function getDestination(keyword, signal)
         format: 'json'
     });
 
-    const data = await fetchJson(url, signal);
+    // API通信
+    const data = await fetchJson(url, {
+        signal: signal
+    });
 
-    // 検索結果が存在するか確認する
-    if(!data.results || data.results.length === 0)
+    // 検索結果がない場合
+    if (!data.results || data.results.length === 0)
     {
-        throw new Error('旅行先が見つからなかったよ。');
+        throw new Error('目的地が見つかりませんでした。');
     }
 
-    // 最初の検索結果を取得する
-    const destination = data.results[0];
-
-    return {
-        name: destination.name,
-        country: destination.country || '不明',
-        country_code: destination.country_code || '',
-        latitude: destination.latitude,
-        longitude: destination.longitude,
-        timezone: destination.timezone || '不明'
-    };
+    // 先頭の検索結果を返す
+    return data.results[0];
 }
 
 
 // ========================================
-// 🌿 天気情報の取得 🌿
+// 🌿 天気情報取得 🌿
 // ========================================
 
-// 緯度・経度から現在の天気を取得する
+// 目的地の天気を取得する
 export async function getWeather(destination, signal)
 {
-    const url = new URL('https://api.open-meteo.com/v1/forecast');
+    // Open-Meteo Weather API
+    const url = new URL(
+        'https://api.open-meteo.com/v1/forecast'
+    );
 
+    // リクエストパラメータ
     url.search = new URLSearchParams({
         latitude: destination.latitude,
         longitude: destination.longitude,
-        current: 'temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m',
-        timezone: 'auto'
+        current: [
+            'temperature_2m',
+            'relative_humidity_2m',
+            'apparent_temperature',
+            'weather_code',
+            'wind_speed_10m'
+        ].join(',')
     });
 
-    const data = await fetchJson(url, signal);
+    // API通信
+    const data = await fetchJson(url, {
+        signal: signal
+    });
 
+    // 天気情報を返す
     return data.current;
 }
 
 
 // ========================================
-// 🌿 為替情報の取得 🌿
+// 🌿 為替情報取得 🌿
 // ========================================
 
-// 日本円から旅行先通貨への為替レートを取得する
+// 目的地の通貨と日本円の為替レートを取得する
 export async function getExchangeRate(currencyCode, signal)
 {
-    // 日本円の場合は換算する必要がない
-    if(currencyCode === 'JPY')
+    // 日本円の場合
+    if (currencyCode === 'JPY')
     {
         return {
-            date: '換算不要',
             base: 'JPY',
-            quote: 'JPY',
-            rate: 1
+            rates: {
+                JPY: 1
+            }
         };
     }
 
-    if(!currencyCode)
-    {
-        throw new Error('対応する通貨が見つからなかったよ。');
-    }
+    // Frankfurter API
+    const url = new URL(
+        'https://api.frankfurter.app/latest'
+    );
 
-    const url = `https://api.frankfurter.dev/v2/rate/jpy/${currencyCode.toLowerCase()}`;
+    // リクエストパラメータ
+    url.search = new URLSearchParams({
+        from: 'JPY',
+        to: currencyCode
+    });
 
-    const data = await fetchJson(url, signal);
+    // API通信
+    const data = await fetchJson(url, {
+        signal: signal
+    });
 
+    // 為替情報を返す
     return data;
 }
 
 
 // ========================================
-// 🌿 観光スポットの取得 🌿
+// 🌿 観光スポット取得 🌿
 // ========================================
 
-// 緯度・経度から観光スポットを取得する
+// 目的地周辺の観光スポットを取得する
 export async function getAttractions(destination, signal)
 {
-    if(!OPENTRIPMAP_API_KEY)
-    {
-        throw new Error('OpenTripMapのAPIキーを設定してね。');
-    }
-
-    const url = new URL('https://api.opentripmap.com/0.1/en/places/radius');
-
-    url.search = new URLSearchParams({
-        radius: 5000,
-        lon: destination.longitude,
+    // PHPに送信するデータ
+    const requestData = {
         lat: destination.latitude,
-        limit: 9,
-        rate: 2,
-        format: 'json',
-        apikey: OPENTRIPMAP_API_KEY
+        lon: destination.longitude
+    };
+
+    // api.phpにアクセスする
+    const data = await fetchJson('./api.php', {
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify(requestData),
+
+        signal: signal
     });
 
-    const data = await fetchJson(url, signal);
-
-    if(!Array.isArray(data) || data.length === 0)
-    {
-        throw new Error('観光スポットが見つからなかったよ。');
-    }
-
+    // 観光スポット情報を返す
     return data;
 }

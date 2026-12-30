@@ -67,6 +67,10 @@ async function searchTravel(keyword)
 
     const signal = currentController.signal;
 
+    // 確認
+    console.log('🍒 currentController', currentController);
+    console.log('🍒 signal', signal);
+
     // 検索開始
     searchButton.disabled = true;
     searchStatus.textContent = '旅行先を検索しているよ...';
@@ -112,6 +116,9 @@ async function searchTravel(keyword)
             getExchangeRate(currencyCode, signal),
             getAttractions(destination, signal)
         ]);
+
+        // 確認
+        console.log('🍒 results(Promise.allSettled)', results);
 
         // 古い検索処理なら終了する
         if(!isCurrentSearch(signal))
