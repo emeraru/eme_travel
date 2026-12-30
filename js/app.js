@@ -1,5 +1,5 @@
 
-// ========================================
+ // ========================================
 // 🌿 旅行情報検索アプリ 🌿
 // ========================================
 
@@ -113,7 +113,14 @@ async function searchTravel(keyword)
 
         const results = await Promise.allSettled([
             getWeather(destination, signal),
-            getExchangeRate(currencyCode, signal),
+
+            // 通貨コードが取得できない場合はエラーにする
+            currencyCode
+                ? getExchangeRate(currencyCode, signal)
+                : Promise.reject(
+                    new Error('対応する通貨コードが見つかりません。')
+                ),
+
             getAttractions(destination, signal)
         ]);
 
@@ -145,11 +152,19 @@ async function searchTravel(keyword)
 
         if(results[1].status === 'fulfilled')
         {
-            displayExchangeRate(results[1].value);
+            displayExchangeRate(
+                results[1].value,
+                currencyCode
+            );
         }
         else if(results[1].reason?.name !== 'AbortError')
         {
             displayError('exchange_info', '為替情報を取得できなかったよ。');
+
+            console.error(
+                '為替情報取得エラー:',
+                results[1].reason
+            );
         }
 
         // ========================================

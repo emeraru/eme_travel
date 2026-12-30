@@ -98,6 +98,7 @@ export async function getWeather(destination, signal)
 }
 
 
+
 // ========================================
 // 🌿 為替情報取得 🌿
 // ========================================
@@ -105,6 +106,12 @@ export async function getWeather(destination, signal)
 // 目的地の通貨と日本円の為替レートを取得する
 export async function getExchangeRate(currencyCode, signal)
 {
+    // 通貨コードの確認
+    if (!currencyCode)
+    {
+        throw new Error('通貨コードが指定されていません。');
+    }
+
     // 日本円の場合
     if (currencyCode === 'JPY')
     {
@@ -118,13 +125,13 @@ export async function getExchangeRate(currencyCode, signal)
 
     // Frankfurter API
     const url = new URL(
-        'https://api.frankfurter.app/latest'
+        'https://api.frankfurter.dev/v1/latest'
     );
 
     // リクエストパラメータ
     url.search = new URLSearchParams({
-        from: 'JPY',
-        to: currencyCode
+        base: 'JPY',
+        symbols: currencyCode
     });
 
     // API通信
@@ -132,9 +139,22 @@ export async function getExchangeRate(currencyCode, signal)
         signal: signal
     });
 
+    // 為替データの存在確認
+    if (
+        !data.rates ||
+        typeof data.rates[currencyCode] !== 'number'
+    )
+    {
+        throw new Error(
+            `為替情報を取得できませんでした: ${currencyCode}`
+        );
+    }
+
     // 為替情報を返す
     return data;
 }
+
+
 
 
 // ========================================
