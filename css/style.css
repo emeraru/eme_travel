@@ -10,9 +10,22 @@
     box-sizing: border-box;
 }
 
+html
+{
+    width: 100%;
+    padding: 0;
+    background-color: hsla(70, 98%, 98%, 1);
+    margin: 0;
+    color: hsla(200, 50%, 50%, 1);
+    font-size: 16px;
+    font-family: Verdana, sans-serif;
+}
+
 body
 {
-    margin: 0;
+    width: 100%;
+    /* min-width: 1000px; */
+    margin: 0 auto;
     padding: 0;
     background-color: #f5f7fa;
     color: hsla(200, 50%, 50%,1);
@@ -501,7 +514,8 @@ footer p
     /* メイン */
     main
     {
-        width: 92%;
+        width: 98%;
+        min-width: 0px;
         margin: 25px auto;
     }
 
